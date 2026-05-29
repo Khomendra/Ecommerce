@@ -1,0 +1,6 @@
+gateway:
+  public-paths:
+    - /actuator/health
+    - /api/products/**
+    - /api/categories/**
+

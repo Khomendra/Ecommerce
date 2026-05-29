@@ -1,0 +1,4 @@
+discovery:
+  self-preservation:
+    enabled-for-local: false
+

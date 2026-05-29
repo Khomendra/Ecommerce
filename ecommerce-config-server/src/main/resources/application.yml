@@ -12,9 +12,23 @@ spring:
         native:
           search-locations: classpath:/config
 
+logging:
+  file:
+    name: logs/ecommerce-config-server.log
+  level:
+    root: info
+    com.khomendra.ecommerce: debug
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
 management:
+  endpoint:
+    health:
+      show-details: always
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
-
+        include: health,info,metrics,env

@@ -10,6 +10,43 @@ spring:
         locator:
           enabled: true
           lower-case-service-id: true
+      routes:
+        - id: product-service
+          uri: lb://ECOMMERCE-PRODUCT-SERVICE
+          predicates:
+            - Path=/api/products/**,/api/categories/**
+        - id: cart-service
+          uri: lb://ECOMMERCE-CART-SERVICE
+          predicates:
+            - Path=/api/cart/**
+        - id: order-service
+          uri: lb://ECOMMERCE-ORDER-SERVICE
+          predicates:
+            - Path=/api/orders/**
+        - id: user-service
+          uri: lb://ECOMMERCE-USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+        - id: inventory-service
+          uri: lb://ECOMMERCE-INVENTORY-SERVICE
+          predicates:
+            - Path=/api/inventory/**
+        - id: payment-service
+          uri: lb://ECOMMERCE-PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payments/**
+        - id: file-service
+          uri: lb://ECOMMERCE-FILE-SERVICE
+          predicates:
+            - Path=/api/files/**
+
+logging:
+  file:
+    name: logs/ecommerce-api-gateway.log
+  level:
+    root: info
+    com.khomendra.ecommerce: debug
+    org.springframework.cloud.gateway: info
 
 eureka:
   client:
@@ -17,8 +54,10 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
 
 management:
+  endpoint:
+    health:
+      show-details: always
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,gateway
-
+        include: health,info,metrics,gateway,env

@@ -5,14 +5,23 @@ spring:
   application:
     name: ecommerce-discovery-server
 
+logging:
+  file:
+    name: logs/ecommerce-discovery-server.log
+  level:
+    root: info
+    com.khomendra.ecommerce: debug
+
 eureka:
   client:
     register-with-eureka: false
     fetch-registry: false
 
 management:
+  endpoint:
+    health:
+      show-details: always
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
-
+        include: health,info,metrics,env
